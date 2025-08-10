@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>      
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Advanced Digital Clock</title>
+<a href="alarm.html" id="alarm-button" title="Set Alarm">
+    <i class="fa-solid fa-bell"></i>
+</a>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- Icons (Font Awesome for moon/sun and bell) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+:root {
+    --bg-gradient-dark: linear-gradient(135deg, #0f172a, #020617);
+    --bg-gradient-light: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+    --text-color-dark: #f9fafb;
+    --text-color-light: #0c4a6e;
+
+    --clock-bg-color-dark: rgba(17, 24, 39, 0.5);
+    --clock-bg-color-light: rgba(255, 255, 255, 0.6);
+
+    --border-color-dark: rgba(255, 255, 255, 0.1);
+    --border-color-light: rgba(14, 116, 144, 0.15);
+
+    --shadow-color-dark: rgba(34, 211, 238, 0.3);
+    --shadow-color-light: rgba(14, 116, 144, 0.3);
+
+    --accent-color-dark: #22d3ee;
+    --accent-color-light: #0891b2;
+
+    --button-bg-dark: rgba(34, 211, 238, 0.1);
+    --button-bg-light: rgba(8, 145, 178, 0.1);
+
+    --button-text-dark: #22d3ee;
+    --button-text-light: #0891b2;
+
+    --button-hover-bg-dark: rgba(34, 211, 238, 0.25);
+    --button-hover-bg-light: rgba(8, 145, 178, 0.25);
+}
+
+/* Background image on body */
+body {
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80') 
+    no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Orbitron', sans-serif;
+  color: var(--text-color-dark);
+
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column; /* stack top-bar on top of clock */
+  min-height: 100vh;
+}
+
+body.light-mode {
+  background: url('https://images.unsplash.com/photo-1508672019048-805c876b67e2?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--text-color-light);
+}
+
+.top-bar {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+#theme-toggle, #alarm-button {
+  cursor: pointer;
+  font-size: 1.8rem;
+  color: var(--accent-color-dark);
+  transition: color 0.3s ease;
+}
+
+body.light-mode #theme-toggle,
+body.light-mode #alarm-button {
+  color: var(--accent-color-light);
+}
+
+.clock-container {
+  background-color: var(--clock-bg-color-dark);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 1.5rem 3rem;
+  border-radius: 0.8rem;
+  box-shadow: 0 0 30px var(--shadow-color-dark);
+  border: 1px solid var(--border-color-dark);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem; /* Space between all child elements */
+
+  color: var(--accent-color-dark);
+  font-size: 2.5rem;
+  font-weight: 700;
+  user-select: none;
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
+
+  width: 95%;
+  max-width: none;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+body.light-mode .clock-container {
+  background-color: var(--clock-bg-color-light);
+  box-shadow: 0 0 30px var(--shadow-color-light);
+  border: 1px solid var(--border-color-light);
+  color: var(--accent-color-light);
+}
+
+#date-display {
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  min-width: 220px;
+}
+
+#clock-display {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  order: 1;
+  flex-grow: 1;
+  text-align: center;
+}
+
+#clock-display span {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: center;
+}
+
+.colon {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+#ampm-display {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-left: 0.5rem;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Digit fade animation */
+@keyframes tickFade {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.digit-animate {
+  animation: tickFade 0.3s ease-in-out;
+}
+
+#alarm-button {
+  order: 0; /* first item (left side) */
+  flex-shrink: 0; /* prevent shrinking */
+  margin-right: auto; /* push it to the left */
+}
+
+#theme-toggle {
+  order: 2; /* last item (right side) */
+  flex-shrink: 0;
+  margin-left: auto; /* push it to the right */
+}
+</style>
+</head>
+
+<body>
+  <div class="clock-container" id="clock-container">
+    <!-- Left icon -->
+    <a href="alarm.html" id="alarm-button" title="Set Alarm">
+      <i class="fa-solid fa-bell"></i>
+    </a>
+
+    <!-- Date display (optional, left-center) -->
+    <div id="date-display"></div>
+
+    <!-- Center clock display -->
+    <div id="clock-display">
+      <span id="hours">00</span><span class="colon">:</span>
+      <span id="minutes">00</span><span class="colon">:</span>
+      <span id="seconds">00</span>
+      <span id="ampm-display"></span>
+    </div>
+
+    <!-- Right icon -->
+    <i id="theme-toggle" class="fa-solid fa-moon" title="Toggle Dark/Light Mode"></i>
+  </div>
+
+<script>
+const hoursEl = document.getElementById('hours');
+const minutesEl = document.getElementById('minutes');
+const secondsEl = document.getElementById('seconds');
+const ampmEl = document.getElementById('ampm-display');
+const dateEl = document.getElementById('date-display');
+const themeToggle = document.getElementById('theme-toggle');
+
+// Load saved theme from localStorage
+const savedTheme = localStorage.getItem('theme');
+if(savedTheme === 'light') {
+  document.body.classList.add('light-mode');
+  themeToggle.classList.replace('fa-moon', 'fa-sun');
+}
+
+// Toggle theme on icon click
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    if (document.body.classList.contains('light-mode')) {
+        themeToggle.classList.replace('fa-moon', 'fa-sun');
+        localStorage.setItem('theme', 'light');
+    } else {
+        themeToggle.classList.replace('fa-sun', 'fa-moon');
+        localStorage.setItem('theme', 'dark');
+    }
+});
+
+// Update Clock function with animation
+function updateClock() {
+    const now = new Date();
+    const optionsDate = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+    dateEl.textContent = now.toLocaleDateString(undefined, optionsDate);
+
+    let hours = now.getHours();
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+
+    hours = hours % 12 || 12; // 12-hour format
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    // Update with leading zeros
+    hoursEl.textContent = String(hours).padStart(2, '0');
+    minutesEl.textContent = String(minutes).padStart(2, '0');
+    secondsEl.textContent = String(seconds).padStart(2, '0');
+    ampmEl.textContent = ampm;
+
+    // Animate digits on change
+   secondsEl.classList.remove('digit-animate');
+void secondsEl.offsetWidth; // trigger reflow
+secondsEl.classList.add('digit-animate');
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>

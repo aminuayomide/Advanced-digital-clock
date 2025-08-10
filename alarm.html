@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Set Alarm</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+:root {
+    --bg-gradient-dark: linear-gradient(135deg, #0f172a, #020617);
+    --bg-gradient-light: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+    --text-color-dark: #f9fafb;
+    --text-color-light: #0c4a6e;
+
+    --clock-bg-color-dark: rgba(17, 24, 39, 0.5);
+    --clock-bg-color-light: rgba(255, 255, 255, 0.6);
+
+    --border-color-dark: rgba(255, 255, 255, 0.1);
+    --border-color-light: rgba(14, 116, 144, 0.15);
+
+    --shadow-color-dark: rgba(34, 211, 238, 0.3);
+    --shadow-color-light: rgba(14, 116, 144, 0.3);
+
+    --accent-color-dark: #22d3ee;
+    --accent-color-light: #0891b2;
+
+    --button-bg-dark: rgba(34, 211, 238, 0.1);
+    --button-bg-light: rgba(8, 145, 178, 0.1);
+
+    --button-text-dark: #22d3ee;
+    --button-text-light: #0891b2;
+
+    --button-hover-bg-dark: rgba(34, 211, 238, 0.25);
+    --button-hover-bg-light: rgba(8, 145, 178, 0.25);
+}
+
+body {
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color-dark);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+body.light-mode {
+    background: url('https://images.unsplash.com/photo-1508672019048-805c876b67e2?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-color-light);
+}
+
+/* Container */
+.alarm-container {
+    background-color: var(--clock-bg-color-dark);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 30px var(--shadow-color-dark);
+    border: 1px solid var(--border-color-dark);
+    width: 95%;
+    max-width: 600px;
+    text-align: center;
+}
+
+body.light-mode .alarm-container {
+    background-color: var(--clock-bg-color-light);
+    border: 1px solid var(--border-color-light);
+    box-shadow: 0 0 30px var(--shadow-color-light);
+}
+
+/* Heading */
+.alarm-container h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-color-dark);
+}
+
+body.light-mode .alarm-container h1 {
+    color: var(--accent-color-light);
+}
+
+/* Input styles */
+input[type="time"],
+input[type="file"] {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color-dark);
+    background-color: transparent;
+    color: var(--accent-color-dark);
+    font-size: 1rem;
+}
+
+body.light-mode input {
+    border: 1px solid var(--border-color-light);
+    color: var(--accent-color-light);
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+/* Buttons */
+button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    background-color: var(--button-bg-dark);
+    color: var(--button-text-dark);
+    transition: background-color 0.3s ease;
+    margin: 0.5rem;
+}
+
+button:hover {
+    background-color: var(--button-hover-bg-dark);
+}
+
+body.light-mode button {
+    background-color: var(--button-bg-light);
+    color: var(--button-text-light);
+}
+
+body.light-mode button:hover {
+    background-color: var(--button-hover-bg-light);
+}
+
+/* Custom Sound List */
+#alarm-sound-list {
+    border: 1px solid var(--border-color-dark);
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    background-color: transparent;
+    max-width: 100%;
+    user-select: none;
+}
+
+.sound-option {
+    padding: 0.8rem;
+    cursor: pointer;
+    color: var(--accent-color-dark);
+    border-bottom: 1px solid var(--border-color-dark);
+    transition: background-color 0.2s ease;
+}
+
+.sound-option:last-child {
+    border-bottom: none;
+}
+
+.sound-option:hover {
+    background-color: var(--button-hover-bg-dark);
+}
+
+.sound-option.selected {
+    font-weight: bold;
+    background-color: var(--button-hover-bg-dark);
+}
+
+body.light-mode .sound-option {
+    color: var(--accent-color-light);
+    border-color: var(--border-color-light);
+}
+
+body.light-mode .sound-option:hover {
+    background-color: var(--button-hover-bg-light);
+}
+
+body.light-mode .sound-option.selected {
+    background-color: var(--button-hover-bg-light);
+}
+</style>
+</head>
+<body>
+
+<div class="alarm-container">
+    <h1>Set Alarm</h1>
+    <input type="time" id="alarm-time" />
+
+    <label for="alarm-sound-list">Choose Alarm Sound (hover to preview):</label>
+    <div id="alarm-sound-list" role="listbox" tabindex="0" aria-label="Alarm Sounds">
+        <div class="sound-option" data-audio="tone1.mp3" role="option" tabindex="-1">Default Tone 1</div>
+        <div class="sound-option" data-audio="tone2.mp3" role="option" tabindex="-1">Default Tone 2</div>
+        <div class="sound-option" data-audio="tone3.mp3" role="option" tabindex="-1">Default Tone 3</div>
+    </div>
+
+    <label for="custom-sound">Or Upload Your Own:</label>
+    <input type="file" id="custom-sound" accept="audio/*" />
+    <div>
+        <button id="set-alarm">Set Alarm</button>
+        <button id="clear-alarm">Clear Alarm</button>
+    </div>
+
+    <!-- Alarm status message -->
+    <div id="alarm-status" style="margin-top: 1rem; color: var(--accent-color-dark); font-weight: 600;"></div>
+</div>
+
+<!-- Your JavaScript should be included here or linked externally -->
+<script src="script.js"></script>
+</body>
+</html>
